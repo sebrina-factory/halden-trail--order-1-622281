@@ -9,7 +9,7 @@ Goal: Automate return and refund processing while ensuring policy compliance and
 
 ## Approval
 
-Above 25000 cents (exclusive) waits for approval in `refund-approvals`. Source: ask:tomas#6
+Above 15000 cents (exclusive) waits for approval in `refund-approvals`. Source: change:halden-change-1
 
 ## Rules
 
@@ -25,6 +25,10 @@ Above 25000 cents (exclusive) waits for approval in `refund-approvals`. Source: 
 | R10 | Refund or credit amount > $250 | Request approval in #refund-approvals | ask:tomas#6 |
 | R11 | Injury/safety incident, legal threat, open payment dispute, or >3 returns in 90 days | Pass to team, make no refund decision | ask:rosa#2 |
 | R12 | Partial kit return | Refund = (kit price * part list price) / sum of kit list prices | ask:ivy#16 |
+| CHANGE-halden-change-1 | from now on (overrides older rules where they differ) | Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same. | change:halden-change-1 |
+| R1_HOLIDAY | Unused items in original condition returned within 30 days of delivery, or within 45 days if delivered from November 15 to December 31 | Issue full refund to original payment method | change:halden-change-1 |
+| R2_HOLIDAY | Unused items returned between day 31 and day 60 (or after day 45 through day 60 for holiday-delivered orders) | Issue store credit or exchange only, with a 10% bonus on the credit amount after the label fee | change:halden-change-1 |
+| R10_HOLIDAY | Refund or credit amount > $150 | Request approval in #refund-approvals | change:halden-change-1 |
 
 ## Hand to a person
 
